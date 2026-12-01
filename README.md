@@ -9,6 +9,8 @@ This repo is two layers:
 
 Use this repo as the place to **consolidate** what worked in one app repo so the next repo can reuse it.
 
+NexTore ObjectClass tables, property rows, and TreeObject permissions: [docs/nextore/](docs/nextore/).
+
 ## Skills (core pack)
 
 | Skill | Role |
