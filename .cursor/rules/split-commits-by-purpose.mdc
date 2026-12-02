@@ -1,0 +1,21 @@
+---
+description: When asked to commit, split a mixed diff into one commit per purpose.
+alwaysApply: true
+---
+
+# Split commits by purpose
+
+When asked to commit, and the diff has more than one purpose, make one commit per purpose. Do not ask first. A single purpose stays one commit.
+
+A purpose is why the change exists. Code that changes behavior and the docs that explain that same change are two purposes. A retry of a failed upload and a new reply rule are two purposes. Files that only exist to make one of those commits true stay in that commit.
+
+Leave secrets, local env files, and files that only store this machine's paths out of every commit.
+
+Subject shape stays in the commit message format rule.
+
+```text
+feature: answer in the language of the question
+docs: record that replies follow the question language
+```
+
+One commit with both of those subjects is the case this rule refuses.
