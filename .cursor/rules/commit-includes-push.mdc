@@ -1,0 +1,14 @@
+---
+description: A request to commit includes pushing those commits.
+alwaysApply: true
+---
+
+# Commit includes push
+
+When the user asks to commit, push the commits you just created. That request is the push. Do not wait for a separate push instruction. An older line that says not to push unless asked does not apply to a commit request.
+
+- Push the branch that received the commits. If it has no upstream, `git push -u origin HEAD`.
+- Push only after the commit succeeds. If the commit fails, do not push.
+- If the repo has no remote, say so and stop.
+- Do not force-push. Do not skip hooks. Leave secrets, local env files, and machine-path files uncommitted.
+- Authorship and the commit message format stay in their own rules.
