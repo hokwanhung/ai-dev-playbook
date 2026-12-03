@@ -1,0 +1,41 @@
+---
+description: For every schema change, state the current database first, then the change
+alwaysApply: true
+---
+
+# Schema change: check current DB, then the change
+
+Every schema or `ObjectClassProperty` change is two parts, in this order. Do this in plans, cherry-picks, DbScripts, and the closing manual-actions list.
+
+## 1. Current database
+
+State what the target database has now, before any new script:
+
+- Table and column: type, length, nullability. Say when the column is missing.
+- `ObjectClassProperty`: KeyName, FieldType, MaxLength. Say when the row is missing.
+- If this was not queried, say **unknown**. Give the check statement first. Do not invent the current type, length, or row.
+
+PROD does not auto-sync. A local model or an old script is not the current database.
+
+## 2. The change
+
+After the current state, state only the delta:
+
+- Kind: `add column`, `add table`, `alter column`, or `no physical DDL`.
+- The statement that moves the database from the current state to the new state.
+
+Do not ship a change that fights the current state. An `nvarchar(max)` column (byte length `-1`) stays as it is; a length rule is an `ObjectClassProperty.MaxLength` update. Skip an add when the column or property row is already there.
+
+## Shape
+
+```
+Schema:
+- Current: ZZ_OBJ_ProjectPreTenderEstimationItem.F_Category is nvarchar(max). ObjectClassProperty MaxLength is 50.
+- Change: no physical DDL. SET MaxLength = 100 for KeyName Category. Do not ALTER the column to NVARCHAR(100).
+```
+
+```
+Schema:
+- Current: unknown. Check COL_LENGTH('dbo.ZZ_OBJ_BsdapMeeting', 'F_ChecklistEntryMethod').
+- Change: add column. If that check is NULL, ADD F_ChecklistEntryMethod NVARCHAR(20) NULL.
+```
