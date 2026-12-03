@@ -1,0 +1,24 @@
+---
+description: Append pasted command output to samples/ the same turn
+alwaysApply: true
+---
+
+# Command pastes go into samples
+
+When the user pastes a terminal, SSH, PowerShell, or other command log, append that paste in the same turn to `samples/YYYYMMDD/commands-YYYY-MM-DD.txt`. Use the date on the paste, or today if the paste has none.
+
+## What to save
+
+- The prompt, the command, and the output, in the order pasted.
+- A heading before each paste: host or prompt, and the time if one was shown.
+- A screenshot of a terminal counts. Write the text you can read, and the image file name.
+
+Skip a message that is only a question or an instruction. Do not rewrite older pastes.
+
+## Secrets
+
+Before writing, replace passwords, private keys, tokens, and license values with `[redacted]`. A public key line and a certificate fingerprint can stay. Do not invent output that was not in the paste.
+
+## Folder
+
+Create `samples/YYYYMMDD/` if it is missing, plus a short `README.md`. That README must say the folder is a command log. If the repo already has a folder that holds the current config, the README must say the command log does not replace it. A newer date on a command log does not make it the current config.
